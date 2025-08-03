@@ -2,6 +2,7 @@
 add_library(${PROJECT_NAME}_algorithms
     SHARED
     CollectivePerception.cpp
+    BenchmarkValentini2016.cpp
     StaticDegradationFilterAlpha.cpp
     StaticDegradationFilterBravo.cpp
     DynamicDegradationFilterCharlie.cpp
@@ -20,4 +21,5 @@ target_link_libraries(${PROJECT_NAME}_algorithms
     PUBLIC
     GSL::gsl
     NLopt::nlopt
+    argos3core_simulator
 )

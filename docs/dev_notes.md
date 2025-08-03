@@ -43,3 +43,20 @@
     3. Extract the RMSD HDF files into different HDF files with a unique parameter set using `extract_isolated_rmsd_data.py`. Typically the set is ["true_drift_coeff", "lowest_degraded_acc_lvl", "fsp_pred_deg_model_B", "correct_sensor_acc_b", "flawed_sensor_acc_b", "tfr"] where a single HDF file is only for a specific combination of the set.
 
 - This is done to compartmentalize the different parts of the data processing procedure, which should improve debugging (if things go wrong). It also provides a bit of flexibility in accessing data; the first step contains *all* the raw data that can be used differently downstream. The second step contains RMSD data for multiple parameter sets, while the third step generates a specific parameter set's RMSD data ready for data visualization.
+
+## Benchmark algorithms
+See [example `.argos` configuration files](../examples/param/param_multi_robot_sim_1d_static_degradation_benchmark.argos) for reference.
+
+Key distinctions from regular development:
+1. Uses the `KheperaIVDiffusionMotionBenchmark` controller class.
+2. Uses the `BenchmarkLoopFunctions` loop functions class.
+2. All algorithms subclasses from the `BenchmarkAlgorithm` class.
+
+### [Valentini 2016](https://link.springer.com/chapter/10.1007/978-3-319-44427-7_6)
+This benchmark algorithm does not use assumed/putative accuracies in computing estimates.
+
+Parameters:
+- `algorithm` = `"valentini2016"`
+- `exploration_mean_duration_ticks` (`int`): mean value to parametrize the exponential distribution for the exploration duration
+- `dissemination_mean_duration_factor_ticks` (`int`): scaling factor for the mean value to parametrize the exponential distribution for the dissemination duration
+- `model` (`str`): model type to adopt opinions = `"voter"` or `"majority"`

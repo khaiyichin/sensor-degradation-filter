@@ -2,6 +2,7 @@
 set(LOOP_FUNCTIONS_SOURCES
     ../Arena.cpp
     SensorDegLoopFunctions.cpp
+    BenchmarkLoopFunctions.cpp
 )
 
 if(BUILD_REAL_KHEPERAIV_EXPERIMENT_LOOP_FUNCTIONS)
@@ -37,6 +38,7 @@ else()
         PRIVATE
         ${PROJECT_NAME}_algorithms
         ${PROJECT_NAME}_controllers
+        argos3core_simulator
     )
 
     target_include_directories(${PROJECT_NAME}_loop_functions

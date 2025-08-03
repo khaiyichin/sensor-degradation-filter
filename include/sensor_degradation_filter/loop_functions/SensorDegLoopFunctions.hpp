@@ -100,7 +100,7 @@ public:
      * @brief Reset loop functions (triggered by simulation reset)
      *
      */
-    inline void Reset();
+    virtual void Reset();
 
     /**
      * @brief Setup experiment
@@ -148,14 +148,14 @@ public:
      * @param data Vector of Real values
      * @return Data string
      */
-    std::string ConvertDataToString(const std::vector<Real> &data);
+    virtual std::string ConvertDataToString(const std::vector<Real> &data);
 
 protected:
     /**
      * @brief Initialize a new JSON object
      *
      */
-    void InitializeJSON();
+    virtual void InitializeJSON();
 
     /**
      * @brief Reset the robot positions manually because ARGoS doesn't randomize the positions after reset

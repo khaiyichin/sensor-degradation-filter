@@ -130,7 +130,7 @@ public:
 
     void DeactivateDegradationFilter() { sensor_degradation_filter_ptr_->GetParamsPtr()->RunDegradationFilter = false; }
 
-private:
+protected:
     UInt32 ObserveTileColor();
 
     CVector2 ComputeDiffusionVector();
@@ -139,7 +139,6 @@ private:
 
     void EvolveSensorDegradation();
 
-protected:
     /* Pointer to the range and bearing actuator */
     CCI_RangeAndBearingActuator *ci_rab_actuator_ptr_;
 

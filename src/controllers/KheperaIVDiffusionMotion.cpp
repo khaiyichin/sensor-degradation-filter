@@ -95,7 +95,7 @@ void KheperaIVDiffusionMotion::Init(TConfigurationNode &xml_node)
     }
     catch (CARGoSException &ex)
     {
-        THROW_ARGOSEXCEPTION_NESTED("Error initializing the Buzz controller for the Khepera IV", ex);
+        THROW_ARGOSEXCEPTION_NESTED("Error initializing the controller for the Khepera IV", ex);
     }
 
     /*
