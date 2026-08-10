@@ -1,6 +1,7 @@
 __pycache__/
-build/
+build*/
 .venv
+*.egg-info
 
 # Data files
 *.json

@@ -1281,6 +1281,8 @@ def plot_boxplot_plotly(
     target_df,
     y_key: str,
     x_key: str,
+    color_key: str = None,
+    strip_plot = False,
     **kwargs
 ):
     # Create copy of data
@@ -1298,27 +1300,57 @@ def plot_boxplot_plotly(
         # Sort the columns
         df.sort_values(by=list(kwargs["category_orders"].keys()), inplace=True)
 
-    # Plot boxplot
-    box_trace = go.Box(
-        y=df[y_key].values,
-        x=df[x_key].values,
-        # name=trace_val,
-        marker_color=None if "color" not in kwargs else kwargs["color"],
-        whiskerwidth=0.8,
-        marker={
-            "size": 15 if "marker_size" not in kwargs else kwargs["marker_size"]
-        },
-        line={"width": 3}
-    )
+    # Plot a single set of boxes if no color key is given, otherwise one trace per unique color key value
+    if color_key is None:
+        trace_vals = [None]
+    else:
+        trace_vals = list(df[color_key].unique())
 
-    fig.add_trace(box_trace)
+        # Ensure enough colors were provided to cover every trace
+        if "box_colors" in kwargs and len(kwargs["box_colors"]) < len(trace_vals):
+            raise ValueError(
+                "Only {0} box color(s) provided for {1} unique \"{2}\" values.".format(
+                    len(kwargs["box_colors"]), len(trace_vals), color_key
+                )
+            )
+
+    # Plot boxplot, iterating by color
+    for ind, trace_val in enumerate(trace_vals):
+        current_df = df if trace_val is None else df.loc[df[color_key] == trace_val]
+
+        # The single-trace mode is colored by `color`, whereas the grouped mode indexes into `box_colors`
+        if color_key is None:
+            marker_color = None if "color" not in kwargs else kwargs["color"]
+        else:
+            marker_color = None if "box_colors" not in kwargs else kwargs["box_colors"][ind]
+
+        box_trace = go.Box(
+            y=current_df[y_key].values,
+            x=current_df[x_key].values,
+            name=trace_val,
+            boxpoints=None if not strip_plot else "all",
+            jitter=None if not strip_plot else 0,
+            whiskerwidth=0.8,
+            marker={
+                "color": marker_color,
+                "size": 15 if "marker_size" not in kwargs else kwargs["marker_size"]
+            },
+            line={
+                "width": 3,
+                "color": None if not strip_plot else "rgba(0,0,0,0)"
+            },
+            fillcolor=None if not strip_plot else "rgba(0,0,0,0)"
+        )
+
+        fig.add_trace(box_trace)
 
     # Modify IQR method
     fig.update_traces(quartilemethod="inclusive" if "quartilemethod" not in kwargs else kwargs["quartilemethod"])  # Or "inclusive"
 
     # Update layout for better visibility
     fig.update_layout(
-        font_family="Noto Sans",
+        font_family="Times New Roman",
+        plot_bgcolor="rgb(245, 249, 252)",
         boxmode="group",
         boxgroupgap=0.1 if "boxgroupgap" not in kwargs else kwargs["boxgroupgap"],
         margin=dict(l=3, r=3, t=3 if ("show_title" in kwargs and kwargs["show_title"] == False) or "title" not in kwargs else 40, b=3),  # Adjust margins for better spacing
