@@ -2,7 +2,7 @@ import setuptools
 
 setuptools.setup(
     name="sensor_degradation_filter_py",
-    version="2.0.0",
+    version="2.1.0",
     description= "Python library for the sensor degradation filter",
     author="Khai Yi Chin",
     author_email="khaiyichin@gmail.com",
@@ -14,6 +14,7 @@ setuptools.setup(
         "scripts/python/extract_decision_data.py",
         "scripts/python/extract_dynamic_degradation_data.py",
         "scripts/python/compute_rmsd_df.py",
-        "scripts/python/extract_isolated_rmsd_data.py"
+        "scripts/python/extract_isolated_rmsd_data.py",
+        "scripts/python/extract_benchmark_convergence_accuracy_data.py"
     ]
 )

@@ -53,10 +53,16 @@ Key distinctions from regular development:
 2. All algorithms subclasses from the `BenchmarkAlgorithm` class.
 
 ### [Valentini 2016](https://link.springer.com/chapter/10.1007/978-3-319-44427-7_6)
-This benchmark algorithm does not use assumed/putative accuracies in computing estimates.
+This benchmark algorithm does not use assumed/putative accuracies in computing estimates. To incorporate the partitioning of decisions into finer resolutions ({0%, 10%, 20%, ..., 100%} black tiles instead of just {majority black, majority white}), I modified the original method's evaluation of opinion qualities.
+
+Originally, the method computes the proportion of time seeing a particular color as said color's quality. _E.g.,_ if the robot saw 40 black tiles in 100 time steps, it determines the quality of black as 0.4 and of white as 0.6. Each robot thus has its preferred color and the opposite, un-preferred color, which may be different from its opinion&mdash;obtained from neighbors.
+
+My adaptation still has two choices like in the original, but instead of a preferred color, each robot has a preferred fill ratio and the other fill ratio. _E.g.,_ if the robot sees 40 black tiles in 100 time steps, its preferred fill ratio is 0.4, regardless of what opinion it actually adopts from its neighbors. If the adopted opinion matches its preferred fill ratio, then it disseminates this opinion for a duration of $X \sim Exp(\mu)$. Otherwise, it disseminates its opinion for a reduced duration $Y \sim Exp(c\mu)$, where $0 < c < 1$. The range of opinions is $\{0.05, 0.15, 0.25, 0.35, 0.45, 0.55, 0.65, 0.75, 0.85, 0.95\}$.
 
 Parameters:
-- `algorithm` = `"valentini2016"`
+- `algorithm` = `"valentini_2016"`
 - `exploration_mean_duration_ticks` (`int`): mean value to parametrize the exponential distribution for the exploration duration
 - `dissemination_mean_duration_factor_ticks` (`int`): scaling factor for the mean value to parametrize the exponential distribution for the dissemination duration
-- `model` (`str`): model type to adopt opinions = `"voter"` or `"majority"`
+- `model` (`str`): model type to adopt opinions = `"voter"`
+
+The original method's `"majority"` model is _not_ implemented for this adaptation; it is rejected during initialization. The majority rule is defined over two opinions&mdash;a single signed counter suffices to pick the winner&mdash;which doesn't carry over to the 10 fill ratio bins used here, where a handful of neighbors almost always produces an all-way tie on exact values. Reviving it means first choosing a redefinition, _e.g.,_ the modal bin with a tie-break rule, or the mean/median of the neighbors' opinions passed back through `DiscretizeOpinion`.

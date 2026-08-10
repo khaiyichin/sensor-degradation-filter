@@ -301,6 +301,7 @@ void BenchmarkLoopFunctions::SaveData()
 void BenchmarkLoopFunctions::InitializeJSON()
 {
     curr_json_ = ordered_json{};
+    curr_json_["method"] = "benchmark";
     curr_json_["sim_type"] = benchmark_exp_params_.DynamicDegradation ? "dynamic_topo_dynamic_deg_1d" : "dynamic_topo_static_deg_1d";
     curr_json_["seed"] = GetSimulator().GetRandomSeed();
     curr_json_["num_robots"] = benchmark_exp_params_.NumRobots;

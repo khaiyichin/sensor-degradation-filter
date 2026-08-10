@@ -89,6 +89,10 @@ void KheperaIVDiffusionMotionBenchmark::Init(TConfigurationNode &xml_node)
                                                 {"dis_mean_duration_factor", dis_mean_duration_factor},
                                                 {"model", model}};
     }
+    else
+    {
+        THROW_ARGOSEXCEPTION("Unknown benchmark algorithm \"" << algorithm_str << "\" requested for robot \"" << GetId() << "\"; only \"valentini_2016\" is available.");
+    }
 
     // Initialize the benchmark algorithm
     benchmark_algo_ptr_->Init();

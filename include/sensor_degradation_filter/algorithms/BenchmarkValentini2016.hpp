@@ -23,8 +23,8 @@ public:
 
     struct CommsPacket
     {
-        unsigned int Id;
-        unsigned int Opinion;
+        std::string Id;
+        double Opinion;
     };
 
     BenchmarkValentini2016(const std::string &robot_id, argos::CRandom::CRNG *RNG_ptr);
@@ -54,9 +54,11 @@ protected:
 
     void AdoptOpinion();
 
+    double DiscretizeOpinion(double opinion);
+
     RobotState current_state_;
 
-    ObservationType current_opinion_;
+    double current_opinion_ = -1.0; // discretized fill ratio bin
 
     std::array<size_t, 2> collected_observations_{0, 0}; // {white, black}
 

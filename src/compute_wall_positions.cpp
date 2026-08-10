@@ -10,6 +10,7 @@
 #define DEFAULT_CONTROLLER_ID "kdmc"
 #define DEFAULT_THICKNESS 0.1
 #define DEFAULT_HEIGHT 0.5
+#define DEFAULT_LENGTH 10.0
 
 bool GenerateHelpMessage(const int &argc, char **argv)
 {
@@ -168,7 +169,7 @@ int main(int argc, char **argv)
 
     // Compute wall length with thickness considered
     double gen_wall_pos = ComputeGenericWallPosition(robots, density, comms_rad, thickness);
-    double wall_length = std::ceil(gen_wall_pos * 2);
+    double wall_length = std::max(DEFAULT_LENGTH, std::ceil(gen_wall_pos * 2));
 
     std::cout << std::endl;
     std::cout << "Based on the following specified inputs:" << std::endl;
